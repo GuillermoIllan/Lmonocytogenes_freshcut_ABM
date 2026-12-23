@@ -153,5 +153,3 @@ Please cite the paper above (see also `CITATION.cff`).
   `validation/results_raw/`, `validation/results_analysis/`, `scenarios/docs/`, `scenarios/results/`,
   `figures/fig2/panels/`): Creative Commons Attribution 4.0 International
   (`LICENSE-DATA`).
-
-Contact: Ana Allende (aallende@cebas.csic.es), CEBAS–CSIC, Murcia.
