@@ -3,7 +3,7 @@
 Model, data and code for:
 
 > Illán, G., Tudela, J. A., Gil, M. I., Truchado, P., & Allende, A. Agent-based modelling to improve environmental sampling for *Listeria monocytogenes*: A case study in a
-> European fresh-cut fruit processing facility. *Food Control* (submitted).
+> European fresh-cut fruit processing facility. (submitted).
 
 The model is a NetLogo agent-based model of *L. monocytogenes* in the built environment of a commercial
 fresh-cut fruit processing facility, adapted from the EnABLe models of Zoellner et al. (2019) and
