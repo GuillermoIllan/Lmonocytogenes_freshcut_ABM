@@ -1,0 +1,46 @@
+"cluster","category","n"
+1,"Tank/Flume",1
+2,"[frame]",9
+2,"Conveyor belt",6
+2,"Rollers/Wheels",6
+2,"[control-panel]",5
+2,"Table/Weigher",4
+2,"[belt]",4
+2,"[wheels-belt]",4
+2,"Box/Basket",3
+2,"Drain",3
+2,"Frame",3
+2,"[box]",3
+2,"[misc]",3
+2,"Cart/Bin",2
+2,"Cutter/Blades",2
+2,"Door/Window frame",2
+2,"[cleaning-tool]",2
+2,"[table]",2
+2,"Control panel",1
+2,"Miscellaneous",1
+2,"Packing machine",1
+2,"Structure/Mezzanine",1
+2,"Tank/Flume",1
+2,"[cart]",1
+2,"[drain-long]",1
+2,"[drain]",1
+2,"[dryer]",1
+2,"[mezzanine]",1
+2,"[mixer]",1
+2,"[trash]",1
+3,"[misc]",2
+3,"Miscellaneous",1
+4,"[cleaning-tool]",4
+4,"[employee]",4
+4,"Trash bin",2
+4,"Box/Basket",1
+4,"Drain",1
+4,"Rollers/Wheels",1
+4,"Squeegee/Tool",1
+4,"[hose]",1
+5,"[employee]",2
+6,"[drain-in]",3
+6,"[drain-long-in]",3
+6,"Rollers/Wheels",1
+6,"Squeegee/Tool",1

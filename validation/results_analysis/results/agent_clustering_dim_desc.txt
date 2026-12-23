@@ -1,0 +1,103 @@
+=== Variables defining each PCA DIMENSION ===
+$Dim.1
+
+Link between the variable and the continuous variables (R-square)
+=================================================================================
+                    correlation      p.value   n
+max_time_contam       0.9280616 1.494493e-45 104
+time_contam           0.8923539 5.058466e-37 104
+avg_conc              0.8215197 1.239379e-26 104
+niches_contaminated   0.7482959 6.887213e-20 104
+contacts              0.3718913 1.014484e-04 104
+transfers             0.2799736 3.996040e-03 104
+
+$Dim.2
+
+Link between the variable and the continuous variables (R-square)
+=================================================================================
+                correlation      p.value   n
+transfers         0.9378656 1.089737e-48 104
+contacts          0.9158396 3.271616e-42 104
+max_time_contam  -0.2328039 1.739629e-02 104
+avg_conc         -0.2979928 2.123944e-03 104
+
+$Dim.3
+
+Link between the variable and the continuous variables (R-square)
+=================================================================================
+             correlation      p.value   n
+from_zone4     0.7532430 2.872137e-20 104
+from_product  -0.6660481 1.207593e-14 104
+
+$Dim.4
+
+Link between the variable and the continuous variables (R-square)
+=================================================================================
+             correlation      p.value   n
+from_product   0.7437426 1.513359e-19 104
+from_zone4     0.6468959 1.183404e-13 104
+
+
+=== Variables defining each CLUSTER (HCPC quanti) ===
+$`1`
+               v.test Mean in category Overall mean sd in category Overall sd
+from_product 10.14889              213     2.048077              0   20.78571
+                  p.value n
+from_product 3.351482e-24 1
+
+$`2`
+                       v.test Mean in category Overall mean sd in category
+from_zone4          -2.812789          0.00000     10.77404       0.000000
+niches_contaminated -3.403897          0.52000     62.02404       4.358471
+avg_conc            -4.408706         18.40053   3468.57310     151.893504
+transfers           -5.113334        271.58667    865.46154     391.689795
+contacts            -5.596416        451.87333    886.54327     514.258956
+max_time_contam     -6.664900        205.23333   2009.94231     915.219425
+time_contam         -7.674806       1139.80667   3526.90865    1347.522670
+                     Overall sd      p.value  n
+from_zone4             62.51607 4.911393e-03 75
+niches_contaminated   294.90185 6.643186e-04 75
+avg_conc            12772.61818 1.039901e-05 75
+transfers            1895.57528 3.165220e-07 75
+contacts             1267.65149 2.188285e-08 75
+max_time_contam      4419.40496 2.648460e-11 75
+time_contam          5076.37664 1.656697e-14 75
+
+$`3`
+             v.test Mean in category Overall mean sd in category Overall sd
+from_zone4 10.14859            373.5     10.77404       2.857738   62.51607
+                p.value n
+from_zone4 3.362002e-24 3
+
+$`4`
+                  v.test Mean in category Overall mean sd in category
+time_contam     4.846463         9431.767    3526.9087       5960.204
+contacts        3.333848         1900.867     886.5433       1092.407
+transfers       3.131066         2289.967     865.4615       1679.526
+max_time_contam 3.004849         5197.200    2009.9423       4557.890
+                Overall sd      p.value  n
+time_contam       5076.377 1.256823e-06 15
+contacts          1267.651 8.565341e-04 15
+transfers         1895.575 1.741730e-03 15
+max_time_contam   4419.405 2.657129e-03 15
+
+$`5`
+            v.test Mean in category Overall mean sd in category Overall sd
+transfers 8.181786         11778.75     865.4615        2716.75   1895.575
+contacts  6.993481          7124.75     886.5433        1660.25   1267.651
+               p.value n
+transfers 2.796671e-16 2
+contacts  2.681476e-12 2
+
+$`6`
+                      v.test Mean in category Overall mean sd in category
+avg_conc            9.494773         44862.49   3468.57310     16258.9901
+max_time_contam     8.223080         14414.19   2009.94231       897.4368
+niches_contaminated 6.633592           729.75     62.02404       797.8861
+time_contam         6.600011         14962.81   3526.90865      1039.6807
+                    Overall sd      p.value n
+avg_conc            12772.6182 2.206909e-21 8
+max_time_contam      4419.4050 1.983419e-16 8
+niches_contaminated   294.9019 3.276148e-11 8
+time_contam          5076.3766 4.111278e-11 8
+

@@ -1,0 +1,108 @@
+<experiments>
+<experiment name="train_export_pilot" repetitions="1" runMetricsEveryStep="false">
+  <setup>setup</setup>
+  <go>go</go>
+  <timeLimit steps="17640"/>
+  <metric>final-plant-prevalence</metric>
+  <metric>total-prev-list</metric>
+  <metric>z1-all-prev-list</metric>
+  <metric>z2-all-prev-list</metric>
+  <metric>z3-all-prev-list</metric>
+  <metric>friday-prev-before-clean</metric>
+  <metric>friday-prev-after-clean</metric>
+  <metric>val-prev 1 0</metric>
+  <metric>val-prev 2 0</metric>
+  <metric>val-prev 3 0</metric>
+  <metric>val-prev 1 1</metric>
+  <metric>val-prev 2 1</metric>
+  <metric>val-prev 3 1</metric>
+  <metric>val-prev-overall</metric>
+  <metric>val-floor-prev 3 0</metric>
+  <metric>val-floor-prev 3 1</metric>
+  <metric>val-cat-pos</metric>
+  <metric>cl-time</metric>
+  <metric>mu-max-rt</metric>
+  <metric>maintenance-load</metric>
+  <metric>random-load</metric>
+  <metric>p31</metric>
+  <metric>p11</metric>
+  <metric>p-random-noise</metric>
+  <metric>all-cln-reduction</metric>
+  <metric>n-deep-cleans</metric>
+  <metric>n-routine-cleans</metric>
+  <metric>model-id</metric>
+  <metric>model-hash</metric>
+  <metric>netlogo-version</metric>
+  <enumeratedValueSet variable="floor-exogenous-intro?"><value value="false"/></enumeratedValueSet>
+  <enumeratedValueSet variable="initial-zone-prevalence"><value value="0"/></enumeratedValueSet>
+  <enumeratedValueSet variable="mu-tc"><value value="-0.28"/></enumeratedValueSet>
+  <enumeratedValueSet variable="sd-tc"><value value="0.20"/></enumeratedValueSet>
+  <enumeratedValueSet variable="time-of-simulation"><value value="104"/></enumeratedValueSet>
+  <enumeratedValueSet variable="export-files?"><value value="false"/></enumeratedValueSet>
+  <enumeratedValueSet variable="environment-view"><value value="&quot;water&quot;"/></enumeratedValueSet>
+  <enumeratedValueSet variable="samples-per-event"><value value="30"/></enumeratedValueSet>
+  <enumeratedValueSet variable="sample-day"><value value="&quot;Friday&quot;"/></enumeratedValueSet>
+  <enumeratedValueSet variable="sample-pre-clean?"><value value="false"/></enumeratedValueSet>
+  <enumeratedValueSet variable="sample-post-clean?"><value value="false"/></enumeratedValueSet>
+  <enumeratedValueSet variable="export-states?"><value value="true"/></enumeratedValueSet>
+  <enumeratedValueSet variable="export-episodes?"><value value="true"/></enumeratedValueSet>
+  <enumeratedValueSet variable="states-dir"><value value="&quot;../data/raw/states&quot;"/></enumeratedValueSet>
+  <enumeratedValueSet variable="episodes-dir"><value value="&quot;../data/raw/episodes&quot;"/></enumeratedValueSet>
+  <enumeratedValueSet variable="model-hash"><value value="&quot;@MODEL_MD5@&quot;"/></enumeratedValueSet>
+  <enumeratedValueSet variable="robust-scenario"><value value="&quot;base&quot;"/></enumeratedValueSet>
+  <steppedValueSet variable="local-seed" first="200001" step="1" last="200050"/>
+</experiment>
+<experiment name="train_export" repetitions="1" runMetricsEveryStep="false">
+  <setup>setup</setup>
+  <go>go</go>
+  <timeLimit steps="17640"/>
+  <metric>final-plant-prevalence</metric>
+  <metric>total-prev-list</metric>
+  <metric>z1-all-prev-list</metric>
+  <metric>z2-all-prev-list</metric>
+  <metric>z3-all-prev-list</metric>
+  <metric>friday-prev-before-clean</metric>
+  <metric>friday-prev-after-clean</metric>
+  <metric>val-prev 1 0</metric>
+  <metric>val-prev 2 0</metric>
+  <metric>val-prev 3 0</metric>
+  <metric>val-prev 1 1</metric>
+  <metric>val-prev 2 1</metric>
+  <metric>val-prev 3 1</metric>
+  <metric>val-prev-overall</metric>
+  <metric>val-floor-prev 3 0</metric>
+  <metric>val-floor-prev 3 1</metric>
+  <metric>val-cat-pos</metric>
+  <metric>cl-time</metric>
+  <metric>mu-max-rt</metric>
+  <metric>maintenance-load</metric>
+  <metric>random-load</metric>
+  <metric>p31</metric>
+  <metric>p11</metric>
+  <metric>p-random-noise</metric>
+  <metric>all-cln-reduction</metric>
+  <metric>n-deep-cleans</metric>
+  <metric>n-routine-cleans</metric>
+  <metric>model-id</metric>
+  <metric>model-hash</metric>
+  <metric>netlogo-version</metric>
+  <enumeratedValueSet variable="floor-exogenous-intro?"><value value="false"/></enumeratedValueSet>
+  <enumeratedValueSet variable="initial-zone-prevalence"><value value="0"/></enumeratedValueSet>
+  <enumeratedValueSet variable="mu-tc"><value value="-0.28"/></enumeratedValueSet>
+  <enumeratedValueSet variable="sd-tc"><value value="0.20"/></enumeratedValueSet>
+  <enumeratedValueSet variable="time-of-simulation"><value value="104"/></enumeratedValueSet>
+  <enumeratedValueSet variable="export-files?"><value value="false"/></enumeratedValueSet>
+  <enumeratedValueSet variable="environment-view"><value value="&quot;water&quot;"/></enumeratedValueSet>
+  <enumeratedValueSet variable="samples-per-event"><value value="30"/></enumeratedValueSet>
+  <enumeratedValueSet variable="sample-day"><value value="&quot;Friday&quot;"/></enumeratedValueSet>
+  <enumeratedValueSet variable="sample-pre-clean?"><value value="false"/></enumeratedValueSet>
+  <enumeratedValueSet variable="sample-post-clean?"><value value="false"/></enumeratedValueSet>
+  <enumeratedValueSet variable="export-states?"><value value="true"/></enumeratedValueSet>
+  <enumeratedValueSet variable="export-episodes?"><value value="true"/></enumeratedValueSet>
+  <enumeratedValueSet variable="states-dir"><value value="&quot;../data/raw/states&quot;"/></enumeratedValueSet>
+  <enumeratedValueSet variable="episodes-dir"><value value="&quot;../data/raw/episodes&quot;"/></enumeratedValueSet>
+  <enumeratedValueSet variable="model-hash"><value value="&quot;@MODEL_MD5@&quot;"/></enumeratedValueSet>
+  <enumeratedValueSet variable="robust-scenario"><value value="&quot;base&quot;"/></enumeratedValueSet>
+  <steppedValueSet variable="local-seed" first="200001" step="1" last="200300"/>
+</experiment>
+</experiments>

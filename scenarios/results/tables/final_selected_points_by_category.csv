@@ -1,0 +1,11 @@
+selection,plan_id,block,zone,category,points
+base,CLUST|fixed|n5|weekly|Fri|END|comp_nodil,1,1,employee,2
+base,CLUST|fixed|n5|weekly|Fri|END|comp_nodil,1,3,drain-long,1
+base,CLUST|fixed|n5|weekly|Fri|END|comp_nodil,1,3,misc,1
+base,CLUST|fixed|n5|weekly|Fri|END|comp_nodil,1,3,drain-long-in,1
+robust,CLUST|fixed|n15|weekly|Fri|END|comp_nodil,1,1,employee,5
+robust,CLUST|fixed|n15|weekly|Fri|END|comp_nodil,1,3,drain-long,2
+robust,CLUST|fixed|n15|weekly|Fri|END|comp_nodil,1,3,misc,3
+robust,CLUST|fixed|n15|weekly|Fri|END|comp_nodil,1,3,drain-long-in,3
+robust,CLUST|fixed|n15|weekly|Fri|END|comp_nodil,1,3,drain-in,1
+robust,CLUST|fixed|n15|weekly|Fri|END|comp_nodil,1,3,drain,1

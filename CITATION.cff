@@ -1,0 +1,46 @@
+cff-version: 1.2.0
+message: "If you use this model or code, please cite the article below."
+title: "Agent-based model of Listeria monocytogenes in a fresh-cut fruit processing facility"
+type: software
+license:
+  - GPL-3.0-or-later
+  - CC-BY-4.0
+authors:
+  - family-names: Illán
+    given-names: Guillermo
+    affiliation: "CEBAS-CSIC"
+  - family-names: Tudela
+    given-names: Juan Antonio
+    affiliation: "CEBAS-CSIC"
+  - family-names: Gil
+    given-names: María Isabel
+    affiliation: "CEBAS-CSIC"
+  - family-names: Truchado
+    given-names: Pilar
+    affiliation: "CEBAS-CSIC"
+  - family-names: Allende
+    given-names: Ana
+    affiliation: "CEBAS-CSIC"
+    email: aallende@cebas.csic.es
+keywords:
+  - Listeria monocytogenes
+  - agent-based model
+  - environmental monitoring
+  - sampling plan
+  - NetLogo
+preferred-citation:
+  type: article
+  title: "Agent-based modelling to improve environmental sampling for Listeria monocytogenes: A case study in a European fresh-cut fruit processing facility"
+  journal: "Food Control"
+  status: submitted
+  authors:
+    - family-names: Illán
+      given-names: Guillermo
+    - family-names: Tudela
+      given-names: Juan Antonio
+    - family-names: Gil
+      given-names: María Isabel
+    - family-names: Truchado
+      given-names: Pilar
+    - family-names: Allende
+      given-names: Ana

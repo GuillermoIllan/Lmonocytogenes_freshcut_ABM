@@ -1,0 +1,21 @@
+id,check,result,detail
+R1,"copy (switches off) == v5.2 original, 20 seeds",PASS,seeds 20; differing: 
+R1,v5.2 original == saved validation run (seeds 1-20),PASS,"seeds 20, 18 metrics; differing: "
+R2,"export on == export off, 20 seeds",PASS,seeds 20; differing: 
+R3,"same seed (7, twice) -> identical outputs",PASS,""
+R3,different seed (7 vs 8) -> different outputs,PASS,""
+R4,existing experiments run on the copy (2 seeds each),PASS,R4_final_validation_A rc=0 runs=2; R4_final_validation_B rc=0 runs=2; R4_final_validation_R1_1 rc=0 runs=2; R4_final_validation_R1_2 rc=0 runs=2; R4_final_validation_R1_3 rc=0 runs=2; R4_final_validation_R1_4 rc=0 runs=2; R4_raw_tc_sensitivity_prior rc=0 runs=2
+RB,each perturbation sets only its parameter at P10/P90 (2 seeds),PASS,""
+RB,perturbation changes the dynamics (mu-max-rt P90 vs base),PASS,""
+SPLIT-T,"training seeds disjoint from evaluation, robustness and validation (1-1000)",PASS,"train 200001-200300, eval 100001-101000, robust 100001-100300"
+EX-files,one states and one episodes file per R2 seed (20),PASS,"states 20, episodes 20"
+EX-size,226 720 rows (104 weeks x 5 days x 4 moments x 109 points) per seed,PASS,rows 226720
+EX-tick,"tick = 168(w-1) + 24(d-1) + h with h = 8/12/15/22; days Mon-Fri, weeks 1-104",PASS,""
+EX-cont,contaminated == (conc > threshold(area)),PASS,""
+EX-U,point attributes == docs/universe_U.csv,PASS,""
+EX-ep,episodes cover exactly the contaminated snapshots,PASS,""
+EX-ep,"episodes well formed (end > start; one censored episode per point at most, ending at 17472)",PASS,""
+EX-ep,"cleans survived within [0, total cleans]",PASS,""
+EX-meta,"metadata line: NetLogo version, model, md5, scenario, seed",PASS,""
+EX-clean,"208 deep and 312 routine cleans per run (Tue+Fri, Mon+Wed+Thu)",PASS,"deep 208, routine 312"
+EX-conf,"no fruit name in the model copy, its inputs, U or the exports",PASS,0/0

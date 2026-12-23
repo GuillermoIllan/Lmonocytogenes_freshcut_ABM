@@ -1,0 +1,6 @@
+pxcor	pycor	name
+37	12.5	Floor near wash station
+-25	17	Floor crack
+20	0	Pillar junction near strip area
+-7	-3	Pillar corner
+34	3	Pillar junction near waste area

@@ -1,0 +1,66 @@
+point_no,agent_who,agent_name_en,sampling_point_en,model_item_type,category,real_zone,location,material
+1,32,Dumping support table,Ramp down area,table,Table/Weigher,3,dumping-area,stainless
+2,30,Waste conveyor belt,Waste conveyor belt,belt,Conveyor belt,1,clean-room,plastic
+3,76,Waste conveyor belt wheels,Waste conveyor belt roller,wheels-belt,Rollers/Wheels,2,clean-room,stainless
+4,41,Clean room drain,Drain near the waste area,drain,Drain,3,clean-room,stainless
+5,78,Clean room long drain,Floor near wash station,drain-long,Drain,3,clean-room,stainless
+6,0,Washing tank,Washing tank,tank,Tank/Flume,1,dumping-area,stainless
+7,78,Clean room long drain,Drain near bath,drain-long,Drain,3,clean-room,stainless
+8,0,Washing tank,Wash tank filter,tank,Tank/Flume,1,dumping-area,stainless
+9,4,Cutter,Cutting board 2,cutter,Cutter/Blades,1,clean-room,stainless
+10,29,Conveyor belt from cutter to ascorbic tank,Cut product conveyor belt,belt,Conveyor belt,1,clean-room,plastic
+11,96,Wheels of conveyor belt from cutter to ascorbic tank,Cut product conveyor belt roller ,wheels-belt,Rollers/Wheels,2,clean-room,stainless
+12,7,Cart 1,Forklift fork,cart,Cart/Bin,3,clean-room,stainless
+13,64,Cart 1 wheels,Forklift wheel,wheels,Rollers/Wheels,3,clean-room,plastic
+14,4,Cutter,Peeler,cutter,Cutter/Blades,1,clean-room,stainless
+15,70,Cutter blades,Radial blades,blades,Cutter/Blades,1,clean-room,stainless
+16,4,Cutter,Guillotine,cutter,Cutter/Blades,1,clean-room,stainless
+17,86,Waste box,Knife box handle,box,Box/Basket,3,dumping-area,plastic
+18,70,Cutter blades,Knife,blades,Cutter/Blades,1,clean-room,stainless
+19,18,Weighing table,Cart weigh,table,Table/Weigher,3,clean-room,stainless
+20,40,Rubbish bin,Bin,trash,Trash bin,3,packaging-area,plastic
+21,65,Cart 2 wheels,Tray rack wheels,wheels,Rollers/Wheels,3,clean-room,plastic
+22,69,Cart 3 wheels,Bin wheels / Ruedas carro gris,wheels,Rollers/Wheels,3,clean-room,plastic
+23,63,Window frame clean room-packaging,Pillar corner,door-frame,Door/Window frame,3,clean-room,plastic
+24,62,Window frame dumping-clean room,Pillar junction near strip area,door-frame,Door/Window frame,3,dumping-area,plastic
+25,1,Dumping box,White box for product,box,Box/Basket,1,dumping-area,plastic
+26,98,Product box at washing outlet,Grey box for product,box,Box/Basket,1,clean-room,plastic
+27,27,Dustpan,Cleaning toolbox,cleaning-tool,Squeegee/Tool,3,clean-room,plastic
+28,48,Squeegee,Cleaning toolbox,cleaning-tool,Squeegee/Tool,3,dumping-area,gloves
+29,66,Rubbish bin in dumping area,Black waste bin,trash,Trash bin,3,dumping-area,plastic
+30,21,Support table,Coverlid edges,table,Table/Weigher,3,clean-room,stainless
+31,78,Clean room long drain,Floor crack,drain-long,Drain,3,clean-room,stainless
+32,2,Cutter box,Cutting board,box,Box/Basket,1,clean-room,plastic
+33,30,Waste conveyor belt,Waste hole ,belt,Conveyor belt,1,clean-room,plastic
+34,61,Waste conveyor belt frame,Waste conveyor belt,frame,Frame,2,clean-room,stainless
+35,76,Waste conveyor belt wheels,Waste conveyor belt roller,wheels-belt,Rollers/Wheels,2,clean-room,stainless
+36,62,Window frame dumping-clean room,Pillar junction near waste area,door-frame,Door/Window frame,3,dumping-area,plastic
+37,89,Cutter platform,Stairs to the skewer area,mezzanine,Structure/Mezzanine,2,clean-room,stainless
+38,39,Drain 1,Drain waste conveyor belt,drain,Drain,3,packaging-area,stainless
+39,89,Cutter platform,Cutting holder,mezzanine,Structure/Mezzanine,2,clean-room,stainless
+40,9,Leftovers conveyor belt,Leftovers conveyor belt,belt,Conveyor belt,1,clean-room,plastic
+41,70,Cutter blades,Cutter blade 2,blades,Cutter/Blades,1,clean-room,stainless
+42,6,Ascorbic washing tank,Dipping tray,tank,Tank/Flume,1,clean-room,stainless
+43,99,Ascorbic conveyor belt wheels,Dipping conveyor belt roller,wheels-belt,Rollers/Wheels,2,clean-room,plastic
+44,41,Clean room drain,Drain dipping area,drain,Drain,3,clean-room,stainless
+45,21,Support table,Coverlid edges,table,Table/Weigher,3,clean-room,stainless
+46,75,Packing machine outlet conveyor belt wheels,Edge of conveyor belt roller for snack,wheels-belt,Rollers/Wheels,2,clean-room,stainless
+47,67,Packing machine control panel,Weigthing panel rubbers,control-panel,Control panel,3,clean-room,plastic
+48,80,Drying conveyor belt,Vibratory belt plate,belt,Conveyor belt,1,clean-room,plastic
+49,95,Packing machine hopper,Final product hopper,misc,Miscellaneous,1,clean-room,stainless
+50,55,Packing machine frame,Former motor,frame,Frame,2,clean-room,stainless
+51,14,Packing machine,Forming tube,packer,Packing machine,1,clean-room,stainless
+52,75,Packing machine outlet conveyor belt wheels,Packer output roller,wheels-belt,Rollers/Wheels,2,clean-room,stainless
+53,14,Packing machine,Small cup packaging machine,packer,Packing machine,1,clean-room,stainless
+54,13,Conveyor belt to packing machine,Conveyor belt of packing machine,belt,Conveyor belt,1,clean-room,plastic
+55,74,Wheels of conveyor belt to packing machine,Conveyor belt roller in the bag packager,wheels-belt,Rollers/Wheels,2,clean-room,stainless
+56,75,Packing machine outlet conveyor belt wheels,Packaging infeed roller,wheels-belt,Rollers/Wheels,2,clean-room,stainless
+57,24,Cart 3,Tray holder,cart,Cart/Bin,3,clean-room,stainless
+58,79,Packaging long drain,Drain in the snack area,drain-long,Drain,3,packaging-area,stainless
+59,15,Packing machine outlet conveyor belt,Weighing output conveyor belt,belt,Conveyor belt,1,clean-room,plastic
+60,94,Packaging door knob,Boot washer,misc,Miscellaneous,3,packaging-area,plastic
+61,56,Weight inspection table,Rotary table 1,table,Table/Weigher,1,packaging-area,stainless
+62,60,Packing machine outlet conveyor belt frame,Underneath of conveyor belt,frame,Frame,2,clean-room,stainless
+63,24,Cart 3,Forklift fork,cart,Cart/Bin,3,clean-room,stainless
+64,69,Cart 3 wheels,Forklift wheel,wheels,Rollers/Wheels,3,clean-room,plastic
+65,56,Weight inspection table,Rotary table 2,table,Table/Weigher,1,packaging-area,stainless

@@ -1,0 +1,10 @@
+scenario,n_adm,moment,freq,min_n,days,z1_share_min,z1_share_median
+base,209,END,twice/weekly,5,Fri/MonThu/rot/Thu,0.233333333333333,0.333333333333333
+mu-max-rt_P10,72,END,twice/weekly,10,Fri/rot,0.233333333333333,0.333333333333333
+mu-max-rt_P90,342,END/H4,twice/weekly,5,Fri/MonThu/rot/Thu,0,0.333333333333333
+maintenance-load_P10,229,END/H4,twice/weekly,5,Fri/MonThu/rot/Thu,0.233333333333333,0.333333333333333
+maintenance-load_P90,222,END/H4,twice/weekly,5,Fri/MonThu/rot/Thu,0.233333333333333,0.333333333333333
+random-load_P10,165,END,twice/weekly,5,Fri/MonThu/rot/Thu,0.233333333333333,0.333333333333333
+random-load_P90,231,END/H4,twice/weekly,5,Fri/MonThu/rot/Thu,0.233333333333333,0.333333333333333
+p31_P10,76,END,twice/weekly,15,Fri/rot,0.233333333333333,0.333333333333333
+p31_P90,274,END/H4,twice/weekly,5,Fri/MonThu/rot/Thu,0,0.333333333333333

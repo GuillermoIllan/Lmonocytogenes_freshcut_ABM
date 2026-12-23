@@ -1,0 +1,32 @@
+<experiments>
+<experiment name="fig1" repetitions="1" runMetricsEveryStep="false">
+  <setup>set-patch-size 40
+setup
+ask listeria [ hide-turtle ]
+ask zones [ set hidden? false ]
+ask links [ set color black set thickness 0.12 ]
+update-water "low"
+water
+ask patches with [ not member? p-water [35 5 6] ] [ set pcolor white ]
+ask patches with [ p-water = 5 ] [ set pcolor red ]
+export-view "panels/A_layout_links.png"
+ask links [ hide-link ]
+update-water "high"
+water
+ask patches with [ p-water = 5 ] [ set pcolor red ]
+export-view "panels/B_water_high.png"
+update-traffic "high"
+traffic
+ask patches with [ pcolor = black ] [ set pcolor white ]
+ask patches with [ p-water = 5 ] [ set pcolor red ]
+export-view "panels/C_traffic_high.png"</setup>
+  <go>stop</go>
+  <timeLimit steps="1"/>
+  <metric>count patches with [p-water = 5]</metric>
+  <metric>count contact-links</metric>
+  <metric>count proximity-links</metric>
+  <metric>count zones with [z-item-name = "employee"]</metric>
+  <enumeratedValueSet variable="local-seed"><value value="1"/></enumeratedValueSet>
+  <enumeratedValueSet variable="initial-zone-prevalence"><value value="0"/></enumeratedValueSet>
+</experiment>
+</experiments>

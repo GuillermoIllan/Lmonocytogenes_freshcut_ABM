@@ -1,0 +1,319 @@
+--- model/Listeria_FreshCut_ABM.nlogo
++++ scenarios/models/v5_2_export.nlogo
+@@ -1,6 +1,3 @@
+-; v5.3 (09-11-2026): SIN cambios de codigo respecto a v5.2. Solo cambian los inputs de
+-; validacion (agents_smartlist: agente 1 basket->box; validation_sampling_plan: mapeo
+-; punto->agente y real_zone armonizados). Ver 01_modelo_v5_3/CAMBIOS_v5_3.md.
+ ; Fresh Food Plant Listeria ABM
+ ; v5.1 (28-10-2026): cambios M4 (aerosol/salpicadura restan carga), M5 (crecimiento en suelo),
+ ; M6 (cajones contaminan el tanque de lavado), M7 (umbral de deteccion en el muestreo). Busca "v5.1".
+@@ -14,6 +11,9 @@
+ ; en la ultima hora del bloque de limpieza (admite turnos de 1 o 2 h). El suelo (resina epoxi) tiene su
+ ; propia reduccion por limpieza, 10^-PERT(0, 1.2, 2.4), segun Cai et al. (2020); el suelo del mezzanine
+ ; es de acero y usa la reduccion rutinaria de equipo (all-cln-reduction). Busca "v5.2".
++; PLAN DE MUESTREO (02-11-2026, brief v3.1): copia de v5.2 con exportacion de instantaneas del
++; universo muestreable (export-states?), episodios por punto (export-episodes?) y perturbaciones
++; de robustez (robust-scenario). Con los valores por defecto reproduce v5.2. Busca "MUESTREO".
+ ; Based on: Sullivan et al. (2021), Jung et al. (2022), CPS2019 EnABLe framework
+ ; 1 tick = 1 hour | Simulation: 12 weeks (2016 ticks)
+ ; Areas: dumping-area, clean-room, packaging-area
+@@ -217,6 +217,15 @@
+   ; Registros por (semana x sitio) para la curva prevalencia-vs-semana (burn-in)
+   ;   [week real_zone cleaning_state who result]
+   val-weekly-records
++
++  ; MUESTREO: exportacion (no consume numeros aleatorios)
++  exp-points                ; [ kind ref static-csv area ] por punto de U, en orden fijo
++  exp-cont                  ; estado contaminado (0/1) de cada punto en el tick anterior
++  ep-start                  ; tick de inicio del episodio abierto de cada punto (-1 = ninguno)
++  ep-c0                     ; [rutinarias profundas] aplicadas antes del inicio del episodio
++  c-prev                    ; [rutinarias profundas] aplicadas antes del tick anterior
++  states-buffer episodes-buffer
++  n-deep-cleans n-routine-cleans
+ ]
+ 
+ breed [zones a-zone]
+@@ -295,6 +304,7 @@
+     import-floor-niches   ; v5.2
+     import-matrices
+     setup-submodel-params
++    apply-robust-scenario   ; MUESTREO: tras el sorteo, sin consumir RNG
+     ask links [ set color black set thickness 0.2 ]
+     seed-initial-contamination
+     setup-weekly-schedule
+@@ -337,6 +347,7 @@
+   set friday-prev-before-clean []
+   set friday-prev-after-clean  []
+ 
++  setup-export   ; MUESTREO
+   ask zones [ zone-recolor ]
+   setup-diagnostics
+   reset-ticks
+@@ -1377,6 +1388,7 @@
+         export-sampling-csv
+         export-validation-weekly-csv
+       ]
++      if export-states? or export-episodes? [ finish-export ]   ; MUESTREO
+       stop
+     ]
+   ]
+@@ -1400,6 +1412,16 @@
+   ; Muestreo de parches de suelo por coordenada (validation_floor_plan.txt)
+   if val-floor-sampling? and day = sample-day-num and h = 15 [ validation-floor-sample 0 ]
+   if val-floor-sampling? and day = sample-day-num and h = 22 [ validation-floor-sample 1 ]
++
++  ; MUESTREO: instantaneas (PRE h8, H4 h12, END h15, POST h22 de cada dia de produccion) y
++  ; episodios por punto, con el estado al inicio del tick (como el muestreo de validacion).
++  if export-episodes? [ track-episodes ]
++  if export-states? and day <= 5 [
++    if h = 8  [ record-states "PRE" ]
++    if h = 12 [ record-states "H4" ]
++    if h = 15 [ record-states "END" ]
++    if h = 22 [ record-states "POST" ]
++  ]
+ 
+   ; Caracterizacion Sullivan: prevalencia por zona en 4 fases de la jornada del
+   ; dia de muestreo, dentro de la ventana de meseta (ultimas 4 semanas). Se mide
+@@ -2207,6 +2229,7 @@
+ ; ===========================================================
+ 
+ to clean-plant [ clean-type ]
++  ifelse clean-type = "deep-clean" [ set n-deep-cleans (n-deep-cleans + 1) ] [ set n-routine-cleans (n-routine-cleans + 1) ]   ; MUESTREO
+   ask zones with [ z-item-name = "employee" ] [
+     set hidden? true
+     ask my-proximity-links [ set hidden? true ]
+@@ -3151,6 +3174,153 @@
+ end
+ 
+ ; ===========================================================
++;  MUESTREO: robustez y exportacion de estados y episodios
++; ===========================================================
++; Nada de esta seccion consume numeros aleatorios: se recorre `sort zones` (orden por who)
++; y se leen agentes y parches sueltos con `of`, sin `ask` sobre agentsets ni `one-of`.
++
++to-report model-id report "v5_2_export" end
++
++; Robustez (brief 7.4): fija uno de los 4 parametros del top del PRCC en su P10 o P90
++; (percentiles de los 1000 sorteos de la validacion v5.2). Se ejecuta tras
++; setup-submodel-params, dentro de with-local-randomness: el resto de sorteos y el flujo
++; de `go` no cambian (numeros aleatorios comunes con el escenario base).
++to apply-robust-scenario
++  if robust-scenario = "mu-max-rt_P10"        [ set mu-max-rt 0.00475962  set mu-max-at mu-max-rt ]
++  if robust-scenario = "mu-max-rt_P90"        [ set mu-max-rt 0.0119788   set mu-max-at mu-max-rt ]
++  if robust-scenario = "maintenance-load_P10" [ set maintenance-load 14.3439 ]
++  if robust-scenario = "maintenance-load_P90" [ set maintenance-load 430.382 ]
++  if robust-scenario = "random-load_P10"      [ set random-load 44.5021 ]
++  if robust-scenario = "random-load_P90"      [ set random-load 1526.92 ]
++  if robust-scenario = "p31_P10"              [ set-p31 1.00928 ]
++  if robust-scenario = "p31_P90"              [ set-p31 35.2761 ]
++end
++
++to set-p31 [ v ]
++  set p31 v
++  set p-transfer replace-item 2 p-transfer (replace-item 0 (item 2 p-transfer) v)
++end
++
++to-report contaminated01 [ conc area ]
++  report ifelse-value (conc > detect-threshold area) [ 1 ] [ 0 ]
++end
++
++; Concentracion y area de un punto de U, con las mismas reglas que el muestreo de validacion.
++to-report point-conc [ pt ]
++  let ref item 1 pt
++  if item 0 pt = "agent" [ report [ z-listeria-concentration ] of ref ]
++  if [ m-height ] of ref > 0 [ report [ m-floor-listeria-concentration ] of ref ]
++  report [ p-listeria-concentration ] of ref
++end
++
++; U = 104 agentes + parches de suelo distintos del plan de validacion.
++; Columnas fijas de cada punto: point_id, point_type, zone, room, category, fcs.
++to setup-export
++  set states-buffer []
++  set episodes-buffer []
++  set n-deep-cleans 0
++  set n-routine-cleans 0
++  set exp-points []
++  foreach sort zones [ z ->
++    set exp-points lput (list "agent" z
++      (word "a" [ who ] of z ",agent," [ z-category ] of z "," [ z-location ] of z "," [ z-item-name ] of z ","
++            ifelse-value ([ z-category ] of z = 1) [ 1 ] [ 0 ])
++      [ z-area ] of z) exp-points
++  ]
++  let fps remove-duplicates map [ r -> (list item 3 r item 4 r) ] val-floor-plan
++  foreach fps [ fp ->
++    let px item 0 fp
++    let py item 1 fp
++    if (px >= min-pxcor and px <= max-pxcor and py >= min-pycor and py <= max-pycor) [
++      let p patch px py
++      ; sala = la del agente mas cercano (distancia euclidea, empates por who)
++      let best-room ""
++      let best-d2 1e30
++      foreach sort zones [ z ->
++        let d2 (([ xcor ] of z - px) ^ 2 + ([ ycor ] of z - py) ^ 2)
++        if d2 < best-d2 [ set best-d2 d2  set best-room [ z-location ] of z ]
++      ]
++      set exp-points lput (list "floor" p (word "f" px "_" py ",floor,3," best-room ",floor-niche,0") [ p-area ] of p) exp-points
++    ]
++  ]
++  set exp-cont n-values length exp-points [ 0 ]
++  set ep-start n-values length exp-points [ -1 ]
++  set ep-c0 n-values length exp-points [ (list 0 0) ]
++  set c-prev [0 0]
++end
++
++to record-states [ moment ]
++  let pre (word local-seed "," robust-scenario "," week "," day "," moment "," ticks ",")
++  foreach exp-points [ pt ->
++    let c point-conc pt
++    set states-buffer lput (word pre item 2 pt "," contaminated01 c (item 3 pt) "," c) states-buffer
++  ]
++end
++
++; Episodio de un punto: intervalo continuo de ticks con conc > umbral, medido al inicio de cada
++; tick. start_tick = primer tick contaminado; end_tick = primer tick no contaminado (exclusivo).
++; Una limpieza "superada" es la aplicada en un tick tras el cual el punto sigue contaminado:
++; las aplicadas en [start, end - 1), es decir, C(end - 1) - C(start), con C(t) = limpiezas
++; aplicadas antes del tick t.
++to track-episodes
++  let c-now (list n-routine-cleans n-deep-cleans)
++  let i 0
++  foreach exp-points [ pt ->
++    let cont contaminated01 (point-conc pt) (item 3 pt)
++    if cont != item i exp-cont [
++      ifelse cont = 1 [
++        set ep-start replace-item i ep-start ticks
++        set ep-c0 replace-item i ep-c0 c-now
++      ] [
++        close-episode i c-prev 0
++      ]
++      set exp-cont replace-item i exp-cont cont
++    ]
++    set i i + 1
++  ]
++  set c-prev c-now
++end
++
++to close-episode [ i c-end censored ]
++  let pt item i exp-points
++  let c0 item i ep-c0
++  set episodes-buffer lput (word local-seed "," robust-scenario "," first split (item 2 pt) "," ","
++                                 item i ep-start "," ticks "," (item 0 c-end - item 0 c0) ","
++                                 (item 1 c-end - item 1 c0) "," censored) episodes-buffer
++  set ep-start replace-item i ep-start -1
++end
++
++; Al final: cierra los episodios abiertos como censurados (end_tick = tick final) y escribe.
++to finish-export
++  let tag (word robust-scenario "_seed" local-seed)
++  let meta (word "# netlogo=" netlogo-version "; model=" model-id "; model_md5=" model-hash
++                 "; scenario=" robust-scenario "; rep_seed=" local-seed "; run=" behaviorspace-run-number)
++  if export-states? [
++    write-csv-lines (word states-dir "/" tag ".csv") meta
++      "rep_seed,scenario,week,day,moment,tick,point_id,point_type,zone,room,category,fcs,contaminated,conc" states-buffer
++  ]
++  if export-episodes? [
++    let c-now (list n-routine-cleans n-deep-cleans)
++    let i 0
++    foreach ep-start [ s ->
++      if s >= 0 [ close-episode i c-now 1 ]
++      set i i + 1
++    ]
++    write-csv-lines (word episodes-dir "/" tag ".csv") meta
++      "rep_seed,scenario,point_id,start_tick,end_tick,n_routine_cleans_survived,n_deep_cleans_survived,censored" episodes-buffer
++  ]
++end
++
++to write-csv-lines [ fname meta header rows ]
++  carefully [ file-delete fname ] []
++  file-open fname
++  file-print meta
++  file-print header
++  foreach rows [ r -> file-print r ]
++  file-close
++end
++
++; ===========================================================
+ ;  UTILITY REPORTERS
+ ; ===========================================================
+ 
+@@ -3446,7 +3616,7 @@
+ local-seed
+ local-seed
+ 0
+-1000
++1000000
+ 42.0
+ 1
+ 1
+@@ -3544,6 +3714,71 @@
+ environment-view
+ "water" "traffic"
+ 0
++
++SWITCH
++10
++790
++260
++823
++export-states?
++export-states?
++1
++1
++-1000
++
++SWITCH
++270
++790
++520
++823
++export-episodes?
++export-episodes?
++1
++1
++-1000
++
++CHOOSER
++530
++790
++780
++835
++robust-scenario
++robust-scenario
++"base" "mu-max-rt_P10" "mu-max-rt_P90" "maintenance-load_P10" "maintenance-load_P90" "random-load_P10" "random-load_P90" "p31_P10" "p31_P90"
++0
++
++INPUTBOX
++10
++860
++260
++920
++states-dir
++../data/raw/states
++1
++0
++String
++
++INPUTBOX
++270
++860
++520
++920
++episodes-dir
++../data/raw/episodes
++1
++0
++String
++
++INPUTBOX
++530
++860
++780
++920
++model-hash
++NA
++1
++0
++String
+ 
+ MONITOR
+ 10

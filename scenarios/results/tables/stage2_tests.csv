@@ -1,0 +1,9 @@
+id,check,result,detail
+SP-T,"known x, s, y, n (incl. y = 0, x = 0, composites, integer threshold)",PASS,""
+PB-T,"exact P(x = 0), P(SP < 0) and pmf vs 1e5 simulations",PASS,""
+G-T,greedy vs exhaustive on small instances; G-Z1 constraint,PASS,""
+E-T,plans: sponges and analyses as specified; no zone-1 composite; rotation; FDA covers zone 1 monthly,PASS,""
+EP-T,"zone-1 (point) episodes, censoring and proportion detected within 4 weeks",PASS,""
+LE-T,"long episodes: known durations, open at end, unsampled point",PASS,""
+A0,"virtual-sampling positives within [#p=1, #p>0] for every seed and stratum",PASS,"50 seeds, 8 strata"
+A0,"positives compatible with sum(p) (|z| < 4 per stratum, pooled over seeds)",PASS,agent z3 c0: obs 1436 exp 1432.1; agent z3 c1: obs 223 exp 225.8; agent z1 c0: obs 909 exp 908.9; agent z1 c1: obs 53 exp 52.5; agent z2 c0: obs 481 exp 477.5; agent z2 c1: obs 103 exp 102.8; floor z3 c0: obs 96 exp 96.0; floor z3 c1: obs 34 exp 34.0

@@ -1,0 +1,24 @@
+sampling_number	cleaning_state	real_zone	pxcor	pycor	name
+1	0	3	37	12.5	Floor near wash station
+2	0	3	37	12.5	Floor near wash station
+3	0	3	37	12.5	Floor near wash station
+1	1	3	37	12.5	Floor near wash station
+1	0	3	-25	17	Floor crack
+2	0	3	-25	17	Floor crack
+3	0	3	-25	17	Floor crack
+1	1	3	-25	17	Floor crack
+2	1	3	-25	17	Floor crack
+3	1	3	-25	17	Floor crack
+1	0	3	20	0	Pillar junction near strip area
+2	0	3	20	0	Pillar junction near strip area
+3	0	3	20	0	Pillar junction near strip area
+1	1	3	20	0	Pillar junction near strip area
+1	0	3	-7	-3	Pillar corner
+2	0	3	-7	-3	Pillar corner
+3	0	3	-7	-3	Pillar corner
+1	1	3	-7	-3	Pillar corner
+1	0	3	34	3	Pillar junction near waste area
+2	0	3	34	3	Pillar junction near waste area
+3	0	3	34	3	Pillar junction near waste area
+1	1	3	34	3	Pillar junction near waste area
+

@@ -1,0 +1,137 @@
+<experiments>
+<experiment name="final_validation" repetitions="1" runMetricsEveryStep="false">
+  <setup>setup</setup>
+  <go>go</go>
+  <timeLimit steps="17640"/>
+  <!-- ===== VALIDACION PREDICTIVA (Tabla 3/4 Sullivan): categoria, zona, suelo, campanas ===== -->
+  <metric>val-cat-names</metric>
+  <metric>val-cat-n</metric>
+  <metric>val-cat-pos</metric>
+  <metric>val-prev 1 0</metric>
+  <metric>val-prev 2 0</metric>
+  <metric>val-prev 3 0</metric>
+  <metric>val-prev 1 1</metric>
+  <metric>val-prev 2 1</metric>
+  <metric>val-prev 3 1</metric>
+  <metric>val-prev-overall</metric>
+  <metric>val-floor-prev 3 0</metric>
+  <metric>val-floor-prev 3 1</metric>
+  <metric>val-floor-n 3 0</metric>
+  <metric>val-floor-n 3 1</metric>
+  <!-- POR CAMPANA: contadores por categoria (para comparar M1/M2/M3 vs su muestreo real) -->
+  <metric>val-cat-n-camp 1</metric>
+  <metric>val-cat-pos-camp 1</metric>
+  <metric>val-cat-n-camp 2</metric>
+  <metric>val-cat-pos-camp 2</metric>
+  <metric>val-cat-n-camp 3</metric>
+  <metric>val-cat-pos-camp 3</metric>
+  <!-- POR CAMPANA: muestreo de suelo (parche) en zona 3 -->
+  <metric>val-flcamp-n 1 3 0</metric>
+  <metric>val-flcamp-pos 1 3 0</metric>
+  <metric>val-flcamp-n 2 3 0</metric>
+  <metric>val-flcamp-pos 2 3 0</metric>
+  <metric>val-flcamp-n 3 3 0</metric>
+  <metric>val-flcamp-pos 3 3 0</metric>
+  <metric>val-flcamp-n 1 3 1</metric>
+  <metric>val-flcamp-pos 1 3 1</metric>
+  <!-- ===== CARACTERIZACION (Fig. 2 Sullivan): prevalencia por zona x fase del dia ===== -->
+  <metric>phase-prev "pre" 0</metric>
+  <metric>phase-prev "beg" 0</metric>
+  <metric>phase-prev "mid" 0</metric>
+  <metric>phase-prev "end" 0</metric>
+  <metric>phase-prev "pre" 1</metric>
+  <metric>phase-prev "beg" 1</metric>
+  <metric>phase-prev "mid" 1</metric>
+  <metric>phase-prev "end" 1</metric>
+  <metric>phase-prev "pre" 2</metric>
+  <metric>phase-prev "beg" 2</metric>
+  <metric>phase-prev "mid" 2</metric>
+  <metric>phase-prev "end" 2</metric>
+  <metric>phase-prev "pre" 3</metric>
+  <metric>phase-prev "beg" 3</metric>
+  <metric>phase-prev "mid" 3</metric>
+  <metric>phase-prev "end" 3</metric>
+  <metric>phase-days</metric>
+  <!-- ===== CLUSTERING (Tabla 5 Sullivan): 9/10 outcomes por agente ===== -->
+  <metric>agents-who</metric>
+  <metric>agents-item</metric>
+  <metric>agents-zcat</metric>
+  <metric>cl-avgconc</metric>
+  <metric>cl-time</metric>
+  <metric>cl-maxtime</metric>
+  <metric>cl-contacts</metric>
+  <metric>cl-transfers</metric>
+  <metric>cl-niches</metric>
+  <metric>cl-food</metric>
+  <metric>cl-zone4</metric>
+  <metric>cl-random</metric>
+  <!-- ===== SENSIBILIDAD (Fig. 3 Sullivan): 53 parametros de entrada ===== -->
+  <metric>mu-max-rt</metric>
+  <metric>all-cln-reduction</metric>
+  <metric>floor-cln-reduction</metric>
+  <metric>count patches with [p-niche? = true and p-listeria-concentration &gt; 0.016]</metric>
+  <metric>all-dcln-reduction</metric>
+  <metric>raw-conc</metric>
+  <metric>raw-tc</metric>
+  <metric>raw-prevalence</metric>
+  <metric>floor-conc</metric>
+  <metric>floor-to-ss-tc</metric>
+  <metric>floor-to-cb-tc</metric>
+  <metric>p-condensation</metric>
+  <metric>p-food-dropped</metric>
+  <metric>spread-tc</metric>
+  <metric>p-patch-spread</metric>
+  <metric>p-water-spread</metric>
+  <metric>p-zone4-intro</metric>
+  <metric>zone4-load</metric>
+  <metric>p-random-noise</metric>
+  <metric>random-load</metric>
+  <metric>maintenance-load</metric>
+  <metric>prob-cleanable-cln</metric>
+  <metric>prob-cleanable-dcln</metric>
+  <metric>tc11</metric>
+  <metric>tc12</metric>
+  <metric>tc13</metric>
+  <metric>tc14</metric>
+  <metric>tc15</metric>
+  <metric>tc21</metric>
+  <metric>tc22</metric>
+  <metric>tc24</metric>
+  <metric>tc25</metric>
+  <metric>tc31</metric>
+  <metric>tc34</metric>
+  <metric>tc41</metric>
+  <metric>tc42</metric>
+  <metric>tc43</metric>
+  <metric>tc51</metric>
+  <metric>tc52</metric>
+  <metric>p11</metric>
+  <metric>p12</metric>
+  <metric>p13</metric>
+  <metric>p14</metric>
+  <metric>p21</metric>
+  <metric>p22</metric>
+  <metric>p23</metric>
+  <metric>p24</metric>
+  <metric>p31</metric>
+  <metric>p32</metric>
+  <metric>p33</metric>
+  <metric>p34</metric>
+  <metric>p41</metric>
+  <metric>p42</metric>
+  <metric>p43</metric>
+  <metric>p44</metric>
+  <enumeratedValueSet variable="floor-exogenous-intro?"><value value="false"/></enumeratedValueSet>
+  <enumeratedValueSet variable="initial-zone-prevalence"><value value="0"/></enumeratedValueSet>
+  <enumeratedValueSet variable="mu-tc"><value value="-0.28"/></enumeratedValueSet>
+  <enumeratedValueSet variable="sd-tc"><value value="0.20"/></enumeratedValueSet>
+  <enumeratedValueSet variable="time-of-simulation"><value value="104"/></enumeratedValueSet>
+  <enumeratedValueSet variable="export-files?"><value value="false"/></enumeratedValueSet>
+  <enumeratedValueSet variable="environment-view"><value value="&quot;water&quot;"/></enumeratedValueSet>
+  <enumeratedValueSet variable="samples-per-event"><value value="30"/></enumeratedValueSet>
+  <enumeratedValueSet variable="sample-day"><value value="&quot;Friday&quot;"/></enumeratedValueSet>
+  <enumeratedValueSet variable="sample-pre-clean?"><value value="false"/></enumeratedValueSet>
+  <enumeratedValueSet variable="sample-post-clean?"><value value="false"/></enumeratedValueSet>
+  <steppedValueSet variable="local-seed" first="1" step="1" last="500"/>
+</experiment>
+</experiments>
